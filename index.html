@@ -1,0 +1,1260 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Éducatif CM2 - Bénin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --secondary: #059669;
+            --secondary-dark: #047857;
+            --accent: #dc2626;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gold: #f59e0b;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 16px;
+            --box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --box-shadow-hover: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            margin-bottom: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://placehold.co/900x200/f97316/ffffff?text=Éducation+Bénin') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .progress-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(249, 115, 22, 0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .timer-icon {
+            font-size: 1.5rem;
+        }
+
+        .timer {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(249, 115, 22, 0.05);
+            border-radius: var(--border-radius);
+            border: 2px solid rgba(249, 115, 22, 0.1);
+        }
+
+        .question-number {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--dark);
+            line-height: 1.5;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            padding: 20px;
+            border: 3px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .option:hover .option-letter {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .option-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .option.correct {
+            border-color: var(--secondary);
+            background: rgba(5, 150, 105, 0.1);
+        }
+
+        .option.correct .option-letter {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .option.wrong {
+            border-color: var(--accent);
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        .option.wrong .option-letter {
+            background: var(--accent);
+            color: white;
+        }
+
+        .option.correct::before,
+        .option.wrong::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 80px 80px 0;
+            border-color: transparent;
+            transition: var(--transition);
+        }
+
+        .option.correct::before {
+            border-color: transparent var(--secondary) transparent transparent;
+        }
+
+        .option.wrong::before {
+            border-color: transparent var(--accent) transparent transparent;
+        }
+
+        .option.correct::after,
+        .option.wrong::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .option.correct::after {
+            content: '✓';
+            background: var(--secondary);
+        }
+
+        .option.wrong::after {
+            content: '✗';
+            background: var(--accent);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+            background: var(--primary-dark);
+        }
+
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-dark);
+        }
+
+        .result-container {
+            background: white;
+            padding: 50px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .result-icon {
+            font-size: 6rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-container {
+            background: rgba(249, 115, 22, 0.1);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-text {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .percentage {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: var(--dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-container {
+            background: #f1f5f9;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .review-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .review-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .review-answer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+
+        .review-answer.correct {
+            border-left: 4px solid var(--secondary);
+        }
+
+        .review-answer-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .review-answer.correct .review-answer-icon {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .review-answer.wrong .review-answer-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        .review-answer-text {
+            flex: 1;
+        }
+
+        .share-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .share-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .share-btn i {
+            font-size: 1.3rem;
+        }
+
+        .whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .restart {
+            background: var(--primary);
+            color: white;
+        }
+
+        .restart:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0 30px;
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .quiz-container, .result-container {
+                padding: 25px;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+            
+            .option-letter {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .result-title {
+                font-size: 2.3rem;
+            }
+            
+            .score {
+                font-size: 2rem;
+            }
+            
+            .review-container {
+                padding: 20px;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .share-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .quiz-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .progress-container {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 40px 0;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .timer-container {
+                min-width: 150px;
+                padding: 12px 20px;
+            }
+            
+            .timer {
+                font-size: 1.5rem;
+            }
+            
+            .result-icon {
+                font-size: 4rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i>SALEM DJOGBEGNON</h1>
+            <h1><i class="fas fa-graduation-cap"></i> Quiz Éducatif CM2</h1>
+            <p class="subtitle">Programme National du Bénin - Apprendre en s'amusant</p>
+            <div class="badge">
+                <i class="fas fa-star"></i> Testez vos connaissances et devenez un champion !
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Progrès</span>
+                        <span id="progress-text">0/0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="timer-container">
+                    <i class="fas fa-clock timer-icon"></i>
+                    <span class="timer" id="timer">30</span>
+                </div>
+            </div>
+
+            <div id="quiz-content">
+                <div class="question-container">
+                    <div class="question-number" id="question-number">Question 1</div>
+                    <div class="question-text" id="question-text"></div>
+                </div>
+                <div class="options-container" id="options-container"></div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prev-btn" disabled>
+                        <i class="fas fa-arrow-left"></i> Précédent
+                    </button>
+                    <button class="btn" id="next-btn">
+                        Suivant <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-container" id="result-container">
+            <div class="result-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h2 class="result-title">Félicitations !</h2>
+            
+            <div class="score-container">
+                <div class="score-text">Votre score final</div>
+                <div class="score" id="final-score">0/0</div>
+                <div class="percentage" id="percentage">0%</div>
+            </div>
+            
+            <p class="message" id="result-message">
+                Message de félicitations et motivation ici.
+            </p>
+            
+            <div class="review-container">
+                <h3 class="review-title">Révision de vos réponses</h3>
+                <div id="review-content">
+                    <!-- Les réponses seront ajoutées ici -->
+                </div>
+            </div>
+            
+            <div class="share-container">
+                <h3 class="share-title">Partagez vos résultats !</h3>
+                <div class="share-buttons">
+                    <a href="#" class="share-btn whatsapp" id="whatsapp-share">
+                        <i class="fab fa-whatsapp"></i> Partager sur WhatsApp
+                    </a>
+                    <button class="share-btn restart" id="restart-quiz">
+                        <i class="fas fa-redo"></i> Rejouer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-item">
+                    <i class="fas fa-book"></i>
+                    <span>Programme National du Bénin</span>
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Apprentissage interactif</span>
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Éducation de qualité</span>
+                </div>
+            </div>
+            <p>&copy; 2023 Quiz Éducatif CM2 - Conçu pour les élèves du Bénin</p>
+        </div>
+    </footer>
+
+    <script>
+        // Questions du quiz pour CM2 - Programme du Bénin
+        const questions = [
+            {
+                question: "Quelle est la capitale politique du Bénin ?",
+                options: ["Cotonou", "Porto-Novo", "Parakou", "Abomey"],
+                correct: 1,
+                explanation: "Porto-Novo est la capitale politique du Bénin, tandis que Cotonou est la capitale économique."
+            },
+            {
+                question: "Combien de côtés a un hexagone ?",
+                options: ["4", "5", "6", "7"],
+                correct: 2,
+                explanation: "Un hexagone a six côtés. Le préfixe 'hexa-' signifie six."
+            },
+            {
+                question: "Quel organe du corps humain filtre le sang ?",
+                options: ["Cœur", "Poumon", "Rein", "Foie"],
+                correct: 2,
+                explanation: "Les reins filtrent le sang pour éliminer les déchets et excès de liquides, produisant ainsi l'urine."
+            },
+            {
+                question: "Quelle est la capitale économique du Bénin ?",
+                options: ["Porto-Novo", "Parakou", "Cotonou", "Savalou"],
+                correct: 2,
+                explanation: "Cotonou est la capitale économique du Bénin, c'est le centre commercial et industriel du pays."
+            },
+            {
+                question: "Dans une division, le nombre que l'on divise s'appelle :",
+                options: ["Diviseur", "Quotient", "Reste", "Dividende"],
+                correct: 3,
+                explanation: "Le dividende est le nombre que l'on divise. Par exemple, dans 15 ÷ 3 = 5, 15 est le dividende."
+            },
+            {
+                question: "Quel est le plus grand océan du monde ?",
+                options: ["Océan Atlantique", "Océan Indien", "Océan Pacifique", "Océan Arctique"],
+                correct: 2,
+                explanation: "L'océan Pacifique est le plus grand océan du monde, couvrant environ un tiers de la surface de la Terre."
+            },
+            {
+                question: "Quelle est la planète la plus proche du Soleil ?",
+                options: ["Vénus", "Mercure", "Terre", "Mars"],
+                correct: 1,
+                explanation: "Mercure est la planète la plus proche du Soleil, suivie de Vénus, de la Terre et de Mars."
+            },
+            {
+                question: "Combien de grammes y a-t-il dans 1,5 kg ?",
+                options: ["15 g", "150 g", "1500 g", "15000 g"],
+                correct: 2,
+                explanation: "1 kg = 1000 g, donc 1,5 kg = 1500 g. On multiplie 1,5 par 1000."
+            },
+            {
+                question: "Quel est le fleuve le plus long d'Afrique ?",
+                options: ["Le Niger", "Le Congo", "Le Nil", "Le Sénégal"],
+                correct: 2,
+                explanation: "Le Nil est le fleuve le plus long d'Afrique et du monde, avec environ 6 650 km de longueur."
+            },
+            {
+                question: "Dans une phrase, le verbe indique :",
+                options: ["Une personne", "Une chose", "Une action", "Un lieu"],
+                correct: 2,
+                explanation: "Le verbe indique une action ou un état. Par exemple, dans 'Jean court', 'court' est une action."
+            },
+            {
+                question: "Quelle est la capitale du département de l'Atlantique au Bénin ?",
+                options: ["Abomey-Calavi", "Allada", "Zinvié", "Ouidah"],
+                correct: 0,
+                explanation: "Abomey-Calavi est la capitale du département de l'Atlantique, située à proximité de Cotonou."
+            },
+            {
+                question: "Quel est le résultat de 25 × 4 ?",
+                options: ["90", "100", "110", "120"],
+                correct: 1,
+                explanation: "25 × 4 = 100. On peut calculer 25 × 2 = 50, puis 50 × 2 = 100."
+            },
+            {
+                question: "Quel organe permet de voir ?",
+                options: ["Oreille", "Nez", "Bouche", "Œil"],
+                correct: 3,
+                explanation: "L'œil est l'organe de la vision. Il capte la lumière et l'envoie au cerveau pour traitement."
+            },
+            {
+                question: "Quel est le symbole de l'argent en Bénin ?",
+                options: ["Dollar", "Euro", "Franc CFA", "Naira"],
+                correct: 2,
+                explanation: "Le Franc CFA (Communauté Financière Africaine) est la monnaie utilisée au Bénin et dans plusieurs pays d'Afrique de l'Ouest."
+            },
+            {
+                question: "Combien de mois y a-t-il dans une année ?",
+                options: ["10", "11", "12", "13"],
+                correct: 2,
+                explanation: "Il y a 12 mois dans une année : janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre et décembre."
+            },
+            {
+                question: "Quelle est la capitale du département du Mono au Bénin ?",
+                options: ["Lokossa", "Athiémé", "Bopa", "Comè"],
+                correct: 0,
+                explanation: "Lokossa est la capitale du département du Mono, situé dans le sud-ouest du Bénin."
+            },
+            {
+                question: "Quel est le résultat de 48 ÷ 6 ?",
+                options: ["6", "7", "8", "9"],
+                correct: 2,
+                explanation: "48 ÷ 6 = 8. On peut vérifier : 6 × 8 = 48."
+            },
+            {
+                question: "Quel organe permet d'entendre ?",
+                options: ["Œil", "Bouche", "Nez", "Oreille"],
+                correct: 3,
+                explanation: "L'oreille est l'organe de l'audition. Elle capte les sons et les transmet au cerveau."
+            },
+            {
+                question: "Quelle est la capitale du département du Couffo au Bénin ?",
+                options: ["Dogbo", "Tabligbo", "Djakotomey", "Koussountou"],
+                correct: 0,
+                explanation: "Dogbo est la capitale du département du Couffo, situé dans le sud-ouest du Bénin."
+            },
+            {
+                question: "Combien de jours y a-t-il dans une semaine ?",
+                options: ["5", "6", "7", "8"],
+                correct: 2,
+                explanation: "Il y a 7 jours dans une semaine : lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche."
+            }
+        ];
+
+        // Variables du quiz
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timer;
+        let timeLeft = 30;
+
+        // Éléments DOM
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const questionNumber = document.getElementById('question-number');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const timerElement = document.getElementById('timer');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const quizContent = document.getElementById('quiz-content');
+        const resultContainer = document.getElementById('result-container');
+        const finalScore = document.getElementById('final-score');
+        const percentage = document.getElementById('percentage');
+        const resultMessage = document.getElementById('result-message');
+        const reviewContent = document.getElementById('review-content');
+        const whatsappShare = document.getElementById('whatsapp-share');
+        const restartQuiz = document.getElementById('restart-quiz');
+
+        // Initialisation du quiz
+        function initQuiz() {
+            showQuestion();
+            startTimer();
+            updateProgress();
+        }
+
+        // Afficher la question actuelle
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            questionText.textContent = question.question;
+            questionNumber.textContent = `Question ${currentQuestion + 1}`;
+            
+            // Effacer les options précédentes
+            optionsContainer.innerHTML = '';
+            
+            // Ajouter les nouvelles options
+            question.options.forEach((option, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionEl.classList.add('selected');
+                }
+                
+                optionEl.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionEl.addEventListener('click', () => selectOption(index, optionEl));
+                optionsContainer.appendChild(optionEl);
+            });
+            
+            // Mettre à jour le texte de progression
+            progressText.textContent = `${currentQuestion + 1}/${questions.length}`;
+            
+            // Activer/désactiver les boutons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Terminer' : 'Suivant';
+        }
+
+        // Sélectionner une option
+        function selectOption(optionIndex, optionElement) {
+            // Si le timer est écoulé, ne rien faire
+            if (timeLeft === 0) return;
+            
+            // Retirer la sélection précédente
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Ajouter la nouvelle sélection
+            optionElement.classList.add('selected');
+            
+            // Enregistrer la réponse de l'utilisateur
+            userAnswers[currentQuestion] = optionIndex;
+            
+            // Vérifier immédiatement la réponse
+            checkAnswer(optionIndex, optionElement);
+            
+            // Désactiver toutes les options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Passer automatiquement à la question suivante après 2 secondes
+            if (currentQuestion < questions.length - 1) {
+                setTimeout(() => {
+                    nextQuestion();
+                }, 2000);
+            }
+        }
+
+        // Vérifier la réponse
+        function checkAnswer(selectedIndex, selectedElement) {
+            const correctIndex = questions[currentQuestion].correct;
+            
+            // Mettre en évidence la réponse correcte
+            document.querySelectorAll('.option').forEach((option, index) => {
+                if (index === correctIndex) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && selectedIndex !== correctIndex) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            // Mettre à jour le score si la réponse est correcte
+            if (selectedIndex === correctIndex) {
+                score++;
+            }
+            
+            // Arrêter le timer
+            clearInterval(timer);
+        }
+
+        // Passer à la question suivante
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                timeLeft = 30;
+                showQuestion();
+                startTimer();
+                updateProgress();
+            } else {
+                showResults();
+            }
+        }
+
+        // Passer à la question précédente
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                // Arrêter le timer actuel
+                clearInterval(timer);
+                
+                currentQuestion--;
+                timeLeft = 30;
+                showQuestion();
+                startTimer();
+                updateProgress();
+            }
+        }
+
+        // Mettre à jour la barre de progression
+        function updateProgress() {
+            const progress = ((currentQuestion) / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        // Démarrer le minuteur
+        function startTimer() {
+            // Réinitialiser le temps
+            timeLeft = 30;
+            timerElement.textContent = timeLeft;
+            
+            // Démarrer le minuteur
+            timer = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = timeLeft;
+                
+                // Changer la couleur du timer quand il reste peu de temps
+                if (timeLeft <= 10) {
+                    timerElement.style.color = '#dc2626';
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    // Si aucune réponse n'a été sélectionnée, marquer comme réponse incorrecte
+                    if (userAnswers[currentQuestion] === null) {
+                        userAnswers[currentQuestion] = -1; // Indique qu'aucune réponse n'a été donnée
+                        // Mettre en évidence la bonne réponse
+                        const correctIndex = questions[currentQuestion].correct;
+                        const options = document.querySelectorAll('.option');
+                        options[correctIndex].classList.add('correct');
+                    }
+                    
+                    // Passer automatiquement à la question suivante
+                    if (currentQuestion < questions.length - 1) {
+                        setTimeout(() => {
+                            nextQuestion();
+                        }, 2000);
+                    }
+                }
+            }, 1000);
+        }
+
+        // Afficher les résultats
+        function showResults() {
+            // Arrêter le dernier timer
+            clearInterval(timer);
+            
+            // Calculer le score s'il n'a pas déjà été calculé
+            if (score === 0) {
+                for (let i = 0; i < questions.length; i++) {
+                    if (userAnswers[i] === questions[i].correct) {
+                        score++;
+                    }
+                }
+            }
+            
+            // Afficher le conteneur des résultats
+            quizContent.style.display = 'none';
+            resultContainer.style.display = 'block';
+            
+            // Afficher le score
+            finalScore.textContent = `${score}/${questions.length}`;
+            const percent = Math.round((score / questions.length) * 100);
+            percentage.textContent = `${percent}%`;
+            
+            // Afficher le message de félicitations et motivation
+            let message = '';
+            if (score === questions.length) {
+                message = `Félicitations ! Vous avez obtenu un score parfait de ${score}/${questions.length} ! 🎉\n\n`;
+                message += "Vous êtes un véritable champion de l'apprentissage ! Votre travail acharné et votre détermination sont remarquables. Continuez ainsi, vous êtes sur la bonne voie pour devenir un excellent élève. La connaissance est une clé précieuse - vous venez d'en ouvrir de nombreuses portes !";
+            } else if (score >= questions.length * 0.8) {
+                message = `Très bien ! Vous avez obtenu un excellent score de ${score}/${questions.length} ! 👏\n\n`;
+                message += "Votre performance est impressionnante ! Vous avez bien compris les concepts et vos efforts portent leurs fruits. N'oubliez jamais que chaque question que vous avez bien répondu aujourd'hui vous rapproche de vos rêves. Continuez à croire en vous et à travailler dur !";
+            } else if (score >= questions.length * 0.6) {
+                message = `Bon travail ! Vous avez obtenu un bon score de ${score}/${questions.length} ! 💪\n\n`;
+                message += "Vous êtes sur la bonne voie ! Chaque réponse correcte est un pas de plus vers la réussite. Ne vous découragez pas si certains sujets sont difficiles - c'est en les travaillant que vous deviendrez meilleur. Continuez à apprendre chaque jour, et vous verrez combien vous progresserez !";
+            } else {
+                message = `Vous avez obtenu un score de ${score}/${questions.length}. Continuez à apprendre ! 🌟\n\n`;
+                message += "Chaque grand voyage commence par un premier pas. Votre volonté de participer à ce quiz montre votre désir d'apprendre, et c'est déjà une grande victoire ! N'oubliez jamais que les erreurs sont des occasions d'apprendre. Revenez sur les questions que vous avez manquées, et vous verrez combien vous progresserez. Croyez en vous - vous pouvez y arriver !";
+            }
+            
+            resultMessage.textContent = message;
+            
+            // Afficher la révision des réponses
+            displayReview();
+            
+            // Mettre à jour le lien de partage WhatsApp
+            updateShareLinks();
+        }
+
+        // Afficher la révision des réponses
+        function displayReview() {
+            reviewContent.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correct;
+                
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">${index + 1}. ${question.question}</div>
+                    <div class="review-answer ${isCorrect ? 'correct' : 'wrong'}">
+                        <div class="review-answer-icon">${isCorrect ? '✓' : '✗'}</div>
+                        <div class="review-answer-text">
+                            <strong>${isCorrect ? 'Bonne réponse' : 'Mauvaise réponse'}</strong>: ${question.options[question.correct]}
+                        </div>
+                    </div>
+                    <p><strong>Explication:</strong> ${question.explanation}</p>
+                `;
+                
+                reviewContent.appendChild(reviewItem);
+            });
+        }
+
+        // Mettre à jour les liens de partage
+        function updateShareLinks() {
+            const percent = Math.round((score / questions.length) * 100);
+            const shareText = `J'ai obtenu ${score}/${questions.length} (${percent}%) au quiz éducatif CM2 ! Viens tester tes connaissances aussi !`;
+            whatsappShare.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+        }
+
+        // Redémarrer le quiz
+        function restart() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 30;
+            
+            resultContainer.style.display = 'none';
+            quizContent.style.display = 'block';
+            
+            initQuiz();
+        }
+
+        // Événements
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion === questions.length - 1) {
+                showResults();
+            } else if (userAnswers[currentQuestion] !== null) {
+                nextQuestion();
+            } else {
+                // Si aucune réponse n'a été sélectionnée, indiquer à l'élève de choisir une réponse
+                document.querySelector('.quiz-container').classList.add('shake');
+                setTimeout(() => {
+                    document.querySelector('.quiz-container').classList.remove('shake');
+                }, 500);
+            }
+        });
+
+        prevBtn.addEventListener('click', prevQuestion);
+
+        whatsappShare.addEventListener('click', (e) => {
+            if (resultContainer.style.display === 'none') {
+                e.preventDefault();
+                alert('Veuillez terminer le quiz pour partager vos résultats !');
+            }
+        });
+
+        restartQuiz.addEventListener('click', restart);
+
+        // Initialisation
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
